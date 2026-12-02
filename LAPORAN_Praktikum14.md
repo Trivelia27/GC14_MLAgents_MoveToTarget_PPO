@@ -5,11 +5,11 @@
 
 | Nama | NRP |
 |---|---|
-| `<nama anggota 1>` | `<NRP>` |
-| `<nama anggota 2>` | `<NRP>` |
-| `<nama anggota 3>` | `<NRP>` |
+| `Triana Velia Hutabalian` | `5025231190` |
+| `Lailatul Annisa Fitriana1` | `5025231202` |
+| `Rafaela Shyra Ashma' Ramadhani` | `5025231217` |
 
-**Link video demo:** `<link YouTube/Drive — pastikan dapat diakses tanpa izin>`
+**Link video demo:** `<link YouTube>`
 
 ---
 
