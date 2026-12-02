@@ -263,6 +263,13 @@ namespace GC14
             EpisodeFinished?.Invoke(this, result);
         }
 
+        /// <summary>Sets the Decision Requester period (a trained model must run with the period it was trained with).</summary>
+        public void SetDecisionPeriod(int period)
+        {
+            if (m_Requester == null) m_Requester = GetComponent<DecisionRequester>();
+            if (m_Requester != null) m_Requester.DecisionPeriod = Mathf.Max(1, period);
+        }
+
         /// <summary>Starts a new episode without recording the current one (demo key R / evaluation start).</summary>
         public void RestartEpisode()
         {

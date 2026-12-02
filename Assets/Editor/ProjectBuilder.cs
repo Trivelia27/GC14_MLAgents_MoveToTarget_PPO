@@ -426,6 +426,10 @@ namespace GC14.EditorTools
             bp.BehaviorType = type;
             bp.Model = model;
             EditorUtility.SetDirty(bp);
+            // Model B was trained with Decision Period 10; everything else uses 5 (training reads it from the YAML anyway).
+            var requester = agent.GetComponent<DecisionRequester>();
+            requester.DecisionPeriod = modelPath == ModelBPath ? 10 : 5;
+            EditorUtility.SetDirty(requester);
             AssignModels();
             EditorSceneManager.SaveScene(scene);
             Selection.activeGameObject = agent.gameObject;

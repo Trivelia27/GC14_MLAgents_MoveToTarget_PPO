@@ -24,6 +24,9 @@ namespace GC14
         [Header("Trained models (Assets/Models/*.onnx)")]
         public ModelAsset modelA;
         public ModelAsset modelB;
+        [Tooltip("Decision Period each model was trained with (config/MoveToTarget_A.yaml / _B.yaml).")]
+        public int decisionPeriodA = 5;
+        public int decisionPeriodB = 10;
 
         [Header("Demo")]
         public AgentHUD hud;
@@ -122,6 +125,7 @@ namespace GC14
                 {
                     // Model first: switching to InferenceOnly without a model throws.
                     a.SetModel(BehaviorName, model, InferenceDevice.Burst);
+                    a.SetDecisionPeriod(PeriodFor(model));
                     a.GetComponent<BehaviorParameters>().BehaviorType = BehaviorType.InferenceOnly;
                     a.EpisodeFinished += OnEvalEpisode;
                     a.RestartEpisode(); // start from the seeded scenarios
@@ -130,6 +134,14 @@ namespace GC14
             }
             else if (m_Mode == Mode.Normal)
             {
+                // Model chosen in the Inspector (menu GC14 > Mode): run it with the period it was trained with.
+                if (!Academy.Instance.IsCommunicatorOn)
+                    foreach (var a in m_Agents)
+                    {
+                        var bp = a.GetComponent<BehaviorParameters>();
+                        if (bp.BehaviorType != BehaviorType.HeuristicOnly && bp.Model != null) a.SetDecisionPeriod(PeriodFor(bp.Model));
+                    }
+
                 // "-gc14demo A|B|H": start the player directly in a demo mode (Inference A/B or Heuristic).
                 string demo = CommandLine.Get("-gc14demo");
                 if (demo != null && !Academy.Instance.IsCommunicatorOn)
@@ -191,12 +203,16 @@ namespace GC14
             if (agent != null) agent.RelocateTargetTo(area.InverseTransformPoint(hit.point));
         }
 
+        /// <summary>Model B was trained with Decision Period 10; A and the heuristic use 5.</summary>
+        int PeriodFor(ModelAsset model) => model != null && model == modelB ? decisionPeriodB : decisionPeriodA;
+
         void SetAll(BehaviorType type, ModelAsset model, string message)
         {
             foreach (var a in m_Agents)
             {
                 a.scriptedPolicy = ScriptedPolicy.Keyboard;
                 if (model != null) a.SetModel(BehaviorName, model); // model before InferenceOnly
+                a.SetDecisionPeriod(PeriodFor(model));
                 a.GetComponent<BehaviorParameters>().BehaviorType = type;
                 a.RestartEpisode();
             }

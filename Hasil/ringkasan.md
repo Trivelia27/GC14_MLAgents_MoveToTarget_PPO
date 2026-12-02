@@ -24,23 +24,23 @@ Dihasilkan otomatis oleh `tools/analyze.py`.
 | Success rate (%) | 100.0 | 100.0 |
 | Fall rate (%) | 0.0 | 0.0 |
 | Timeout rate (%) | 0.0 | 0.0 |
-| Mean reward per episode | 0.950 | 0.950 |
-| Physics step ke target (rata-rata) | 50.4 | 50.5 |
-| Physics step ke target (std) | 11.7 | 11.8 |
-| Path efficiency (jarak lurus / jarak tempuh) | 0.997 | 0.997 |
-| Perubahan aksi per keputusan (|da|) | 0.417 | 0.427 |
+| Mean reward per episode | 0.950 | 0.947 |
+| Physics step ke target (rata-rata) | 50.4 | 52.9 |
+| Physics step ke target (std) | 11.7 | 12.1 |
+| Path efficiency (jarak lurus / jarak tempuh) | 0.997 | 0.995 |
+| Perubahan aksi per keputusan (|da|) | 0.417 | 0.561 |
 
 ## Evaluasi Moving Target (target pindah acak tiap 30 physics step)
 
 | Metrik | A - Baseline (DP 5) | B - Decision Period 10 |
 |---|---|---|
 | Jumlah episode | 1000 | 1000 |
-| Success rate (%) | 84.5 | 87.2 |
-| Fall rate (%) | 0.0 | 0.0 |
-| Timeout rate (%) | 15.5 | 12.8 |
-| Mean reward per episode | 0.607 | 0.646 |
-| Physics step ke target (rata-rata) | 190.5 | 185.6 |
-| Perubahan aksi per keputusan (|da|) | 0.503 | 0.518 |
+| Success rate (%) | 84.5 | 79.9 |
+| Fall rate (%) | 0.0 | 0.1 |
+| Timeout rate (%) | 15.5 | 20.0 |
+| Mean reward per episode | 0.607 | 0.539 |
+| Physics step ke target (rata-rata) | 190.5 | 199.3 |
+| Perubahan aksi per keputusan (|da|) | 0.503 | 0.772 |
 
 ## Grafik
 

@@ -138,26 +138,28 @@ Saat Play, tombol `T` memindah target, `R` me-reset episode, dan `1`/`2` menggan
 
 **Evaluasi otomatis**: build dijalankan dalam mode Inference Only (`-gc14eval A|B`) selama 1000 episode per model.
 Posisi awal diambil dari urutan acak ber-*seed* yang sama, sehingga kedua model diuji pada skenario yang identik.
+Setiap model dijalankan dengan Decision Period yang sama seperti saat training (A = 5, B = 10).
 
 | Metrik (1000 episode, target diam) | A — DP 5 | B — DP 10 |
 |---|---|---|
 | Success rate | **100.0%** | **100.0%** |
 | Fall / Timeout | 0% / 0% | 0% / 0% |
-| Mean reward per episode | 0.950 | 0.950 |
-| Physics step ke target (rata-rata ± std) | 50.4 ± 11.7 | 50.5 ± 11.8 |
-| Path efficiency (displacement / jarak tempuh) | 0.997 | 0.997 |
-| Perubahan aksi per keputusan Σ\|Δa\| | 0.417 | 0.427 |
+| Mean reward per episode | 0.950 | 0.947 |
+| Physics step ke target (rata-rata ± std) | **50.4 ± 11.7** | 52.9 ± 12.1 |
+| Path efficiency (displacement / jarak tempuh) | 0.997 | 0.995 |
+| Perubahan aksi per keputusan Σ\|Δa\| | 0.417 | 0.561 |
+| Perubahan aksi per detik (× keputusan/detik) | 4.2 | **2.8** |
 
 **Uji tambahan — Moving Target (opsional)**: target berpindah ke posisi acak setiap 30 physics step (0.6 detik).
 Model tetap model yang sama; tidak dilatih ulang.
 
 | Metrik (1000 episode, target pindah tiap 30 step) | A — DP 5 | B — DP 10 |
 |---|---|---|
-| Success rate | 84.5% | 87.2% |
-| Fall rate | 0% | 0% |
-| Timeout rate | 15.5% | 12.8% |
-| Mean reward per episode | 0.607 | 0.646 |
-| Physics step ke target (rata-rata) | 190.5 | 185.6 |
+| Success rate | **84.5%** | 79.9% |
+| Fall rate | 0% | 0.1% |
+| Timeout rate | 15.5% | 20.0% |
+| Mean reward per episode | 0.607 | 0.539 |
+| Physics step ke target (rata-rata) | 190.5 | 199.3 |
 
 Grafik: `Hasil/grafik_evaluasi.png`, `Hasil/grafik_evaluasi_moving.png`. Tabel lengkap: `Hasil/ringkasan.md`.
 
@@ -166,11 +168,12 @@ Grafik: `Hasil/grafik_evaluasi.png`, `Hasil/grafik_evaluasi_moving.png`. Tabel l
 | Aspek | A — Decision Period 5 | B — Decision Period 10 |
 |---|---|---|
 | Waktu training (500k step) | **7.6 menit** | 11.5 menit (+51%) |
-| Cumulative reward akhir | 0.952 | 0.952 |
+| Cumulative reward akhir (training) | 0.952 | 0.952 |
 | Success rate (training akhir / evaluasi) | 100% / 100% | 100% / 100% |
-| Step ke target (evaluasi) | 50.4 | 50.5 |
-| Jatuh di awal training (10k step) | 27.5% | 47.0% |
-| Keputusan per detik saat inference | 10 | 5 |
+| Step ke target (evaluasi) | **50.4** | 52.9 (+5%) |
+| Success rate target bergerak | **84.5%** | 79.9% |
+| Jatuh di awal training (10k step) | **27.5%** | 47.0% |
+| Keputusan per detik saat inference | 10 | 5 (inference lebih hemat) |
 
 **Analisis pengaruh decision period:**
 
@@ -185,22 +188,22 @@ Grafik: `Hasil/grafik_evaluasi.png`, `Hasil/grafik_evaluasi_moving.png`. Tabel l
 3. **B lebih sering jatuh di awal** (47% vs 27.5% di 10 ribu step). Aksi acak di awal ditahan selama 10 step
    (0.2 detik), sehingga dorongan acak lebih panjang dan agent lebih mudah terlempar keluar arena sebelum sempat
    mengoreksi.
-4. **Kualitas akhir sama.** Pada tugas ini (target diam, arena kecil) 5 keputusan per detik sudah cukup:
-   success rate, step ke target, dan path efficiency praktis identik. Kebijakan optimalnya sederhana
-   (dorong penuh ke arah target), sehingga reaksi yang lebih jarang tidak merugikan.
-5. **Target bergerak** membuat tugas jauh lebih sulit untuk kedua model (±13–16% timeout, karena target terus
-   pindah sebelum tercapai). Selisih success rate B − A = 2.7 poin persen dengan galat baku ±1.6 poin
-   (z ≈ 1.7, p ≈ 0.08), sehingga **tidak signifikan** pada α = 5%. Artinya, decision period 10 juga tidak
-   terbukti lebih buruk dalam bereaksi pada interval perpindahan 0.6 detik.
-6. **Kestabilan gerak**: perubahan aksi per keputusan hampir sama (0.42 vs 0.43), tetapi B membuat keputusan
-   setengah lebih jarang. Akibatnya sinyal kontrol B berubah lebih jarang per detik, dan biaya inference
-   juga setengahnya.
+4. **Target diam: keduanya 100% sukses, A sedikit lebih cepat.** B butuh rata-rata 52.9 physics step, A 50.4
+   (+5%, z ≈ 4.7 sehingga perbedaannya nyata walau kecil). B baru bisa mengoreksi arah setiap 0.2 detik, jadi
+   sering terlambat mengerem atau berbelok. Path efficiency keduanya tetap ±0.99, artinya lintasan hampir lurus.
+5. **Target bergerak memperjelas perbedaannya.** Saat target pindah tiap 0.6 detik, A sukses 84.5% dan
+   B 79.9%. Selisih 4.6 poin persen dengan galat baku ±1.7 poin (z ≈ 2.7, p ≈ 0.007) **signifikan** pada α = 5%.
+   B bereaksi lebih lambat terhadap perubahan, sehingga lebih sering kehabisan waktu (timeout 20% vs 15.5%).
+6. **Kestabilan gerak**: per keputusan B mengubah aksinya lebih besar (0.56 vs 0.42), karena tiap keputusan
+   harus menutup koreksi yang lebih jauh. Tetapi B hanya memutuskan 5 kali per detik, sehingga per detik
+   sinyal kontrolnya justru lebih jarang berubah (2.8 vs 4.2). Gerak B lebih "kaku/patah-patah" tetapi lebih
+   jarang berganti arah, dan biaya inference-nya setengah dari A.
 
-**Kesimpulan eksperimen:** untuk tugas Move To Target, menaikkan decision period dari 5 ke 10 **tidak
-mengubah kualitas perilaku akhir**, tetapi **menambah waktu training ±51%** dan membuat agent lebih sering
-jatuh di fase awal eksplorasi. Baseline (A) adalah pilihan yang lebih efisien untuk training, sedangkan
-decision period 10 cocok jika biaya inference per frame perlu ditekan.
-
+**Kesimpulan eksperimen:** menaikkan decision period dari 5 ke 10 **tetap menghasilkan agent yang selalu
+mencapai target diam**, tetapi **training ±51% lebih lama**, eksplorasi awal lebih sering jatuh, gerakan
+sedikit lebih lambat (+5% step), dan **reaksi terhadap target yang berpindah lebih buruk** (79.9% vs 84.5%).
+Baseline (A) adalah pilihan yang lebih baik untuk tugas ini. Decision period besar hanya menguntungkan bila
+biaya inference per frame perlu ditekan dan lingkungannya tidak menuntut reaksi cepat.
 ## 8. Checklist Target Keberhasilan
 
 | Target | Bukti |
