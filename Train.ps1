@@ -45,8 +45,17 @@ if (-not $Editor) {
 
 New-Item -ItemType Directory -Force "$root\Hasil\logs" | Out-Null
 $ErrorActionPreference = 'Continue'  # mlagents menulis warning ke stderr
+# Tampilan konsol yang bersih:
+#  - sembunyikan peringatan "pkg_resources is deprecated" dari ML-Agents (hanya peringatan, bukan error)
+#  - UTF-8 supaya logo Unity tidak jadi karakter acak
+#  - stderr dicetak sebagai teks biasa (PowerShell 5.1 menampilkannya merah sebagai NativeCommandError)
+$env:PYTHONWARNINGS = 'ignore:pkg_resources is deprecated:UserWarning'
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Write-Host "mlagents-learn $($mlArgs -join ' ')" -ForegroundColor Cyan
-& $conda run --no-capture-output -n mlagents mlagents-learn @mlArgs 2>&1 | Tee-Object -FilePath "$root\Hasil\logs\train_$RunId.log"
+& $conda run --no-capture-output -n mlagents mlagents-learn @mlArgs 2>&1 |
+    ForEach-Object { "$_" } |
+    Tee-Object -FilePath "$root\Hasil\logs\train_$RunId.log"
 
 $onnx = "$root\results\$RunId\MoveToTarget.onnx"
 if ($official -and (Test-Path $onnx)) {

@@ -18,3 +18,11 @@ results/**/*.pt
 # ML-Agents writes timer files here on every Play
 /Assets/ML-Agents/
 /Assets/ML-Agents.meta
+
+# Demo / test runs (Train.ps1 -RunId ...) stay local; only the two official runs are versioned
+/results/*
+!/results/A_Baseline/
+!/results/B_DecisionPeriod10/
+/Hasil/logs/*
+!/Hasil/logs/train_A_Baseline.log
+!/Hasil/logs/train_B_DecisionPeriod10.log
