@@ -1,0 +1,74 @@
+{
+    "step_penalty": {
+        "lesson_num": 0
+    },
+    "decision_period": {
+        "lesson_num": 0
+    },
+    "max_step": {
+        "lesson_num": 0
+    },
+    "MoveToTarget": {
+        "checkpoints": [
+            {
+                "steps": 199995,
+                "file_path": "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-199995.onnx",
+                "reward": 0.9446685634340559,
+                "creation_time": 1796207470.8769908,
+                "auxillary_file_paths": [
+                    "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-199995.pt"
+                ]
+            },
+            {
+                "steps": 299997,
+                "file_path": "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-299997.onnx",
+                "reward": 0.9506333886776227,
+                "creation_time": 1796207614.644711,
+                "auxillary_file_paths": [
+                    "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-299997.pt"
+                ]
+            },
+            {
+                "steps": 399995,
+                "file_path": "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-399995.onnx",
+                "reward": 0.95042423768477,
+                "creation_time": 1796207762.654162,
+                "auxillary_file_paths": [
+                    "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-399995.pt"
+                ]
+            },
+            {
+                "steps": 499998,
+                "file_path": "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-499998.onnx",
+                "reward": 0.952182738582928,
+                "creation_time": 1796207935.62791,
+                "auxillary_file_paths": [
+                    "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-499998.pt"
+                ]
+            },
+            {
+                "steps": 500013,
+                "file_path": "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-500013.onnx",
+                "reward": 0.9521569788417926,
+                "creation_time": 1796207935.7048388,
+                "auxillary_file_paths": [
+                    "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-500013.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500013,
+            "file_path": "results\\B_DecisionPeriod10\\MoveToTarget.onnx",
+            "reward": 0.9521569788417926,
+            "creation_time": 1796207935.7048388,
+            "auxillary_file_paths": [
+                "results\\B_DecisionPeriod10\\MoveToTarget\\MoveToTarget-500013.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

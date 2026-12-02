@@ -1,0 +1,20 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+*.csproj
+*.sln
+*.slnx
+.vs/
+.vscode/
+# Python / training checkpoints (onnx final disalin ke Assets/Models)
+__pycache__/
+results/**/checkpoint.pt
+results/**/*.pt
+
+# ML-Agents writes timer files here on every Play
+/Assets/ML-Agents/
+/Assets/ML-Agents.meta

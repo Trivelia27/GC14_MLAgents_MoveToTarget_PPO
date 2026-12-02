@@ -1,0 +1,74 @@
+{
+    "step_penalty": {
+        "lesson_num": 0
+    },
+    "decision_period": {
+        "lesson_num": 0
+    },
+    "max_step": {
+        "lesson_num": 0
+    },
+    "MoveToTarget": {
+        "checkpoints": [
+            {
+                "steps": 199997,
+                "file_path": "results\\A_Baseline\\MoveToTarget\\MoveToTarget-199997.onnx",
+                "reward": 0.9436086937273667,
+                "creation_time": 1796206933.3818252,
+                "auxillary_file_paths": [
+                    "results\\A_Baseline\\MoveToTarget\\MoveToTarget-199997.pt"
+                ]
+            },
+            {
+                "steps": 299995,
+                "file_path": "results\\A_Baseline\\MoveToTarget\\MoveToTarget-299995.onnx",
+                "reward": 0.949627995967865,
+                "creation_time": 1796207025.7977593,
+                "auxillary_file_paths": [
+                    "results\\A_Baseline\\MoveToTarget\\MoveToTarget-299995.pt"
+                ]
+            },
+            {
+                "steps": 399988,
+                "file_path": "results\\A_Baseline\\MoveToTarget\\MoveToTarget-399988.onnx",
+                "reward": 0.9463333338499069,
+                "creation_time": 1796207122.3697958,
+                "auxillary_file_paths": [
+                    "results\\A_Baseline\\MoveToTarget\\MoveToTarget-399988.pt"
+                ]
+            },
+            {
+                "steps": 499995,
+                "file_path": "results\\A_Baseline\\MoveToTarget\\MoveToTarget-499995.onnx",
+                "reward": 0.9516221342499322,
+                "creation_time": 1796207219.776791,
+                "auxillary_file_paths": [
+                    "results\\A_Baseline\\MoveToTarget\\MoveToTarget-499995.pt"
+                ]
+            },
+            {
+                "steps": 500004,
+                "file_path": "results\\A_Baseline\\MoveToTarget\\MoveToTarget-500004.onnx",
+                "reward": 0.9516302382779394,
+                "creation_time": 1796207219.8198884,
+                "auxillary_file_paths": [
+                    "results\\A_Baseline\\MoveToTarget\\MoveToTarget-500004.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500004,
+            "file_path": "results\\A_Baseline\\MoveToTarget.onnx",
+            "reward": 0.9516302382779394,
+            "creation_time": 1796207219.8198884,
+            "auxillary_file_paths": [
+                "results\\A_Baseline\\MoveToTarget\\MoveToTarget-500004.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

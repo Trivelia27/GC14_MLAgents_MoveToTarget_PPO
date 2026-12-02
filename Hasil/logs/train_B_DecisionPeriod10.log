@@ -1,0 +1,141 @@
+﻿conda.exe : D:\miniconda3\envs\mlagents\lib\site-packages\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources i
+s deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slate
+d for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+At D:\Unity\GC14_MLAgents_MoveToTarget_PPO\Train.ps1:45 char:1
++ & $conda run --no-capture-output -n mlagents mlagents-learn @mlArgs 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\miniconda3\e... Setuptools<81.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pkg_resources
+D:\miniconda3\envs\mlagents\lib\site-packages\mlagents\torch_utils\torch.py:4: UserWarning: pkg_resources is deprecated
+ as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for remova
+l as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] Connected to Unity environment with package version 4.0.2 and communication version 1.5.0
+[INFO] Connected new brain: MoveToTarget?team=0
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 1.2.0.dev0,
+  ml-agents-envs: 1.2.0.dev0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.2.2+cu121
+[INFO] Hyperparameters for behavior name MoveToTarget: 
+	trainer_type:	ppo
+	hyperparameters:	
+	  batch_size:	512
+	  buffer_size:	10240
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  shared_critic:	False
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	checkpoint_interval:	100000
+	network_settings:	
+	  normalize:	False
+	  hidden_units:	128
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	None
+	keep_checkpoints:	5
+	even_checkpoints:	False
+	max_steps:	500000
+	time_horizon:	64
+	summary_freq:	10000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] Parameter 'step_penalty' is in lesson 'step_penalty' and has value 'Float: value=-0.001'.
+[INFO] Parameter 'decision_period' is in lesson 'decision_period' and has value 'Float: value=10'.
+[INFO] Parameter 'max_step' is in lesson 'max_step' and has value 'Float: value=500'.
+[INFO] MoveToTarget. Step: 10000. Time Elapsed: 13.080 s. Mean Reward: -0.783. Std of Reward: 0.552. Training.
+[INFO] MoveToTarget. Step: 20000. Time Elapsed: 20.821 s. Mean Reward: -0.416. Std of Reward: 0.703. Training.
+[INFO] MoveToTarget. Step: 30000. Time Elapsed: 28.389 s. Mean Reward: 0.085. Std of Reward: 0.738. Training.
+[INFO] MoveToTarget. Step: 40000. Time Elapsed: 36.812 s. Mean Reward: 0.442. Std of Reward: 0.641. Training.
+[INFO] MoveToTarget. Step: 50000. Time Elapsed: 45.471 s. Mean Reward: 0.718. Std of Reward: 0.367. Training.
+[INFO] MoveToTarget. Step: 60000. Time Elapsed: 55.150 s. Mean Reward: 0.823. Std of Reward: 0.175. Training.
+[INFO] MoveToTarget. Step: 70000. Time Elapsed: 64.642 s. Mean Reward: 0.857. Std of Reward: 0.144. Training.
+[INFO] MoveToTarget. Step: 80000. Time Elapsed: 75.329 s. Mean Reward: 0.879. Std of Reward: 0.109. Training.
+[INFO] MoveToTarget. Step: 90000. Time Elapsed: 87.421 s. Mean Reward: 0.893. Std of Reward: 0.102. Training.
+[INFO] MoveToTarget. Step: 100000. Time Elapsed: 100.245 s. Mean Reward: 0.904. Std of Reward: 0.033. Training.
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-99994.onnx
+[INFO] MoveToTarget. Step: 110000. Time Elapsed: 111.667 s. Mean Reward: 0.909. Std of Reward: 0.092. Training.
+[INFO] MoveToTarget. Step: 120000. Time Elapsed: 123.151 s. Mean Reward: 0.919. Std of Reward: 0.026. Training.
+[INFO] MoveToTarget. Step: 130000. Time Elapsed: 135.661 s. Mean Reward: 0.921. Std of Reward: 0.064. Training.
+[INFO] MoveToTarget. Step: 140000. Time Elapsed: 148.918 s. Mean Reward: 0.928. Std of Reward: 0.023. Training.
+[INFO] MoveToTarget. Step: 150000. Time Elapsed: 162.661 s. Mean Reward: 0.931. Std of Reward: 0.020. Training.
+[INFO] MoveToTarget. Step: 160000. Time Elapsed: 174.669 s. Mean Reward: 0.935. Std of Reward: 0.019. Training.
+[INFO] MoveToTarget. Step: 170000. Time Elapsed: 186.792 s. Mean Reward: 0.937. Std of Reward: 0.018. Training.
+[INFO] MoveToTarget. Step: 180000. Time Elapsed: 199.091 s. Mean Reward: 0.940. Std of Reward: 0.016. Training.
+[INFO] MoveToTarget. Step: 190000. Time Elapsed: 211.408 s. Mean Reward: 0.941. Std of Reward: 0.016. Training.
+[INFO] MoveToTarget. Step: 200000. Time Elapsed: 224.568 s. Mean Reward: 0.943. Std of Reward: 0.015. Training.
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-199995.onnx
+[INFO] MoveToTarget. Step: 210000. Time Elapsed: 237.325 s. Mean Reward: 0.944. Std of Reward: 0.015. Training.
+[INFO] MoveToTarget. Step: 220000. Time Elapsed: 251.683 s. Mean Reward: 0.945. Std of Reward: 0.014. Training.
+[INFO] MoveToTarget. Step: 230000. Time Elapsed: 266.238 s. Mean Reward: 0.946. Std of Reward: 0.014. Training.
+[INFO] MoveToTarget. Step: 240000. Time Elapsed: 280.709 s. Mean Reward: 0.947. Std of Reward: 0.013. Training.
+[INFO] MoveToTarget. Step: 250000. Time Elapsed: 298.203 s. Mean Reward: 0.948. Std of Reward: 0.013. Training.
+[INFO] MoveToTarget. Step: 260000. Time Elapsed: 311.910 s. Mean Reward: 0.948. Std of Reward: 0.013. Training.
+[INFO] MoveToTarget. Step: 270000. Time Elapsed: 325.339 s. Mean Reward: 0.949. Std of Reward: 0.013. Training.
+[INFO] MoveToTarget. Step: 280000. Time Elapsed: 339.647 s. Mean Reward: 0.949. Std of Reward: 0.013. Training.
+[INFO] MoveToTarget. Step: 290000. Time Elapsed: 354.067 s. Mean Reward: 0.950. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 300000. Time Elapsed: 368.337 s. Mean Reward: 0.950. Std of Reward: 0.012. Training.
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-299997.onnx
+[INFO] MoveToTarget. Step: 310000. Time Elapsed: 382.238 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 320000. Time Elapsed: 395.645 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 330000. Time Elapsed: 409.347 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 340000. Time Elapsed: 423.070 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 350000. Time Elapsed: 436.821 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 360000. Time Elapsed: 450.721 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 370000. Time Elapsed: 466.622 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 380000. Time Elapsed: 485.001 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 390000. Time Elapsed: 501.173 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 400000. Time Elapsed: 516.338 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-399995.onnx
+[INFO] MoveToTarget. Step: 410000. Time Elapsed: 531.603 s. Mean Reward: 0.950. Std of Reward: 0.049. Training.
+[INFO] MoveToTarget. Step: 420000. Time Elapsed: 544.750 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 430000. Time Elapsed: 560.619 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 440000. Time Elapsed: 576.000 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 450000. Time Elapsed: 591.479 s. Mean Reward: 0.952. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 460000. Time Elapsed: 608.768 s. Mean Reward: 0.952. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 470000. Time Elapsed: 629.624 s. Mean Reward: 0.952. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 480000. Time Elapsed: 650.087 s. Mean Reward: 0.952. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 490000. Time Elapsed: 669.605 s. Mean Reward: 0.951. Std of Reward: 0.012. Training.
+[INFO] MoveToTarget. Step: 500000. Time Elapsed: 689.279 s. Mean Reward: 0.952. Std of Reward: 0.012. Training.
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-499998.onnx
+[INFO] Exported results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-500013.onnx
+[INFO] Copied results\B_DecisionPeriod10\MoveToTarget\MoveToTarget-500013.onnx to results\B_DecisionPeriod10\MoveToTarget.onnx.
